@@ -185,10 +185,11 @@ var COMPARE = [
   {key:'room',     label:'密閉小房間', real:'事後認為是整趟最危險的時刻'},
   {key:'night',    label:'夜訪醫院', real:'改用視訊；看見捐贈者，卻沒能多問'},
   {key:'who',      label:'第二趟人選', real:'換人：總編輯＋攝影（姑姑和孩子）'},
-  {key:'reply',    label:'回應機會', real:'向仲介表明身分；始終聯絡不到醫師'},
+  {key:'reply',    label:'告知仲介、給予回應', real:'向仲介表明身分；始終聯絡不到醫師'},
   {key:'doctor',   label:'醫師', real:'實名揭露'},
   {key:'broker',   label:'仲介', real:'不揭露身分，只呈現產業運作'},
-  {key:'patient',  label:'患者', real:'完全匿名'}
+  {key:'patient',  label:'患者', real:'完全匿名'},
+  {key:'twdoc',    label:'台灣醫師', real:'實名，並附上醫院說明'}
 ];
 
 /* 破口（會讓結局落入「刊出但有破口」）與風險（只提醒） */
@@ -400,7 +401,7 @@ c9_inside:{id:'c9_inside',img:'hosp',chapter:'第三章：寮國・永珍（第�
   result:'「我先帶他去吃個東西，他早上什麼都沒吃。」走出那扇門，走廊的熱氣撲上來，我才發現背已經濕透了。',next:'c10_night'}]},
 
 c10_night:{id:'c10_night',chapter:'第三章：寮國・永珍（第一趟）',type:'chat',below:true,bg:'night',key:'night',app:{name:'老魏',sub:'信鴿 · 晚上 10:02'},
- messages:[{from:'them',text:'今天有個台灣病人正要做手術，你們要不要過來旁觀流程？比較安心。'}],
+ messages:[{from:'them',text:'今天有個台灣病人剛換完腎，你們要不要過來看看？比較安心。'}],
  text:'我和阿哲討論，覺得這是很好的機會：「說不定捐贈者也在，可以採訪他，這是很重要的證據！」\n阿哲：「不好吧，我感覺是他們看穿我們了，這可能是陷阱，要騙我們過去的。」',
  realCase:'那天晚上，記者選擇改用視訊。鏡頭裡看見了捐贈者，卻沒有機會多問一句——這成了事後的遺憾。',
  choices:[
@@ -410,17 +411,26 @@ c10_night:{id:'c10_night',chapter:'第三章：寮國・永珍（第一趟）',t
    log:[{from:'me',text:'我們就不過去了，可以視訊讓我們看看嗎？'},{from:'them',text:'可以，等一下打給你。'}],next:'c10_video'}]},
 
 c10_go:{id:'c10_go',img:'hosp',chapter:'第三章：寮國・永珍（第一趟）',type:'cam',bg:'night',
- text:'夜裡的醫院只亮著一半的燈。術前準備室裡，一位台灣口音的中年男子已經換好手術衣。\n走廊另一頭，一個很年輕的男生坐在塑膠椅上，手上打著點滴。\n我去和那名疑似捐贈者的男子交談，留下了我的聯絡方式。過了幾天，他主動聯繫我，留下了完整的訪談紀錄。',
+ text:'夜裡的醫院只亮著一半的燈。病房裡，一位台灣口音的中年男子剛換完腎，躺在病床上休息。\n走廊另一頭，一個很年輕的男生坐在塑膠椅上，腰側貼著紗布，手上打著點滴。\n我去和那名疑似捐贈者的男子交談，留下了我的聯絡方式。過了幾天，他主動聯繫我，留下了完整的訪談紀錄。',
  choices:[{label:'離開醫院',effects:{evidence:15},flags:{metDonor:true},next:'ch4_review'}]},
 c10_video:{id:'c10_video',chapter:'第三章：寮國・永珍（第一趟）',type:'chat',bg:'night',app:{name:'老魏',sub:'視訊通話中 · 00:47'},
- messages:[{from:'sys',text:'視訊通話已接通'},{from:'them',text:'你看，病人準備好了，等一下就進去'},{from:'sys',text:'通話已結束'}],
- text:'手機畫面裡，一位中年男子穿著手術衣坐在床邊，對鏡頭揮了揮手。\n就在老魏轉動鏡頭的那一秒，畫面邊緣閃過一個很年輕的男生，穿著同樣的手術衣，手上打著點滴，被護理師帶往走廊另一頭。\n「那位是……？」我還沒問完，鏡頭已經轉開了。「好啦，放心了吧，早點睡。」\n通話結束。',
+ messages:[{from:'sys',text:'視訊通話已接通'},{from:'them',text:'你看，病人手術很順利啦'},{from:'sys',text:'通話已結束'}],
+ text:'手機畫面裡，一位中年男子剛換完腎，躺在病床上，對鏡頭揮了揮手。\n就在老魏轉動鏡頭的那一秒，畫面邊緣閃過一個很年輕的男生，穿著病人服，扶著牆慢慢走。\n「那位是……？」我還沒問完，鏡頭已經轉開了。「好啦，放心了吧，早點睡。」\n通話結束。',
  choices:[{label:'放下手機',next:'ch4_review'}]},
 
 /* ===== 第四章 ===== */
 ch4_review:{id:'ch4_review',chapter:'第四章：回到編輯室',bg:'office',speaker:'季總編',
  text:'回到台北，我們把所有畫面攤在會議桌上。季總編看完，沉默了很久。\n「現在的證據，還不能排除一種可能：這整件事，只是一場詐騙。」\n白板上，她寫下第二趟要確認的事：\n・真的有台灣病人赴寮國手術嗎？\n・幕後主刀的醫師是誰？\n・仲介之間是什麼關係？\n此時，另一條線也接上了：一位自稱病友出身的台灣仲介「洪大哥」，願意帶下一批家屬過去，報價 15 萬美金。「我沒拿錢，只是幫忙。」他說。',
- choices:[{label:'討論第二趟的人選',next:'c11_who'}]},
+ choices:[{label:'繼續追查',next:'c11_patient'}]},
+
+c11_patient:{id:'c11_patient',chapter:'第四章：回到編輯室',type:'chat',below:true,bg:'phone',key:'warn',app:{name:'腎友互助社群',sub:'貼文留言'},
+ messages:[{from:'them',text:'請問有人去過寮國換腎嗎？我下個月就要過去了。'},{from:'them',text:'洪大哥說那邊很安全，費用也談好了。'}],
+ text:'我在病友社群裡，又看到一位準備赴寮移植的病友，暱稱「腎友 Y」。他洗腎多年，已經和洪大哥談好了行程。\n我親眼看過那間醫院：沒有冷氣、醫師沒戴口罩手套，也看過走廊上那個年輕的捐贈者。',
+ choices:[
+  {label:'告訴他我親自看過的經驗，警告他手術的風險',short:'警告病友',effects:{ethics:15},flags:{warnedPatient:true},
+   log:[{from:'me',text:'我去過那間醫院，環境很簡陋，醫師沒有戴口罩和手套。'},{from:'me',text:'手術的風險很高，請你一定要再考慮。'},{from:'them',text:'……你怎麼會去過？'},{from:'them',text:'謝謝你，我再想想。'}],next:'end_fail'},
+  {label:'告訴他我們的報導需求，詢問能不能引介，讓第二批記者跟著他過去',short:'請病友引介',effects:{evidence:5,ethics:-5},flags:{patientIntro:true},
+   log:[{from:'me',text:'我是記者，正在調查境外移植。'},{from:'me',text:'我們不會公開你的身分。能不能讓我們的同事以家屬的名義，跟你一起過去？'},{from:'them',text:'……讓我想一下。'},{from:'sys',text:'—— 隔天 ——'},{from:'them',text:'好。但我的名字、臉，都不能出現。'}],next:'c11_who'}]},
 
 c11_who:{id:'c11_who',chapter:'第四章：回到編輯室',bg:'office',key:'who',
  text:'第二趟由洪大哥帶路。要派誰去？',
@@ -438,23 +448,28 @@ ch4_remote:{id:'ch4_remote',chapter:'第四章：我在台北遠端支援',type:
   {label:'詳細分享第一趟的經驗：路線、飯店、誰負責說話、哪個房間不要進',short:'完整分享經驗',hint:'把第一趟學到的教訓交出去',effects:{evidence:25},log:[{from:'me',text:'櫃檯問房號就照實說，不要多解釋。'},{from:'me',text:'姑姑負責說話，小澤站後面拍。'},{from:'me',text:'只有醫師和仲介的小房間，盡量不要進。'},{from:'them',text:'收到。'}],
    result:'三天後，小澤傳回一段畫面：一位台灣患者 Y 先生，在湄河國際醫院完成了腎臟移植。主刀的是一位范姓醫師。\n這條管道，確實還在運作。'},
   {label:'只回：「小心，照計畫走就好。」',short:'簡短提醒',hint:'不干擾現場判斷，但他們得自己摸索',effects:{evidence:15,safety:-5},log:[{from:'me',text:'小心，照計畫走就好。'},{from:'them',text:'好。'}],
-   result:'第二趟小組多繞了一些路，但最後還是確認了：一位台灣患者 Y 先生，在湄河國際醫院完成了腎臟移植。'}].map(function(c){c.next='ch5_calls';return c})},
+   result:'第二趟小組多繞了一些路，但最後還是確認了：一位台灣患者 Y 先生，在湄河國際醫院完成了腎臟移植。'}].map(function(c){c.next='c12_inform';return c})},
 
 /* ===== 第五章 ===== */
-ch5_calls:{id:'ch5_calls',chapter:'第五章：揭露身分',bg:'taipei',
- text:'報導刊出前，依照新聞倫理，我們要向受訪者表明記者身分，給他們回應的機會。\n電話撥出去之後，洪大哥一天打來十幾通：「拜託你們不要報，我真的只是幫忙，沒拿錢！」\n老魏只回了一則訊息：「我有拿你的錢嗎？你在說什麼，我不認識你。」\n至於范醫師——醫院、診所、學會，我們試了每一個管道，始終拿不到他的聯絡方式。',
- choices:[{label:'決定怎麼處理',next:'c12_reply'}]},
-
-c12_reply:{id:'c12_reply',chapter:'第五章：揭露身分',bg:'taipei',key:'reply',
- text:'律師提醒：「給回應機會，不只是禮貌，也是之後被告時最重要的防線。」\n但每多打一通電話，對方就多一分時間刪資料、串供。',
+c12_inform:{id:'c12_inform',chapter:'第五章：揭露身分',bg:'taipei',key:'reply',
+ text:'第二趟的證據到手，稿子也寫好了。\n報導刊出前，依照新聞倫理，應該向受訪者表明記者身分，給他們回應的機會。\n律師提醒：「給回應機會，不只是禮貌，也是之後被告時最重要的防線。」\n阿哲卻擔心：「一告知，他們就會刪資料、串供，甚至報復。」',
  realCase:'刊出前，記者向仲介表明了身分，給予回應機會；但始終聯絡不到醫師。',
  choices:[
-  {label:'向兩位仲介正式表明身分，並透過所有管道書面聯繫醫師，留下紀錄',short:'完整揭露、給予回應',hint:'最完整的做法；對方有時間反應',effects:{ethics:15},
+  {label:'告知仲介，表明記者身分',short:'告知仲介',effects:{ethics:10},next:'ch5_calls'},
+  {label:'不告知，直接刊出',short:'不告知',effects:{ethics:-30},flags:{skippedReply:true},
+   result:'稿子直接進了排版。律師在會議記錄上，寫下了她的反對意見。',next:'c13_doctor'}]},
+
+ch5_calls:{id:'ch5_calls',chapter:'第五章：揭露身分',bg:'taipei',
+ text:'電話撥出去之後，洪大哥一天打來十幾通：「拜託你們不要報，我真的只是幫忙，沒拿錢！」\n老魏只回了一則訊息：「我有拿你的錢嗎？你在說什麼，我不認識你。」\n至於范醫師——醫院、診所、學會，我們試了每一個管道，始終拿不到他的聯絡方式。',
+ choices:[{label:'決定怎麼處理',next:'c12_reply'}]},
+
+c12_reply:{id:'c12_reply',chapter:'第五章：揭露身分',bg:'taipei',
+ text:'仲介一個求情、一個否認，醫師始終聯絡不上。回應的程序要做到什麼程度？',
+ choices:[
+  {label:'向兩位仲介正式表明身分，並透過所有管道書面聯繫醫師，留下紀錄',short:'完整揭露、給予回應',hint:'最完整的做法；對方有時間反應',effects:{ethics:5},
    result:'我們把每一通電話、每一封信的時間都記錄下來。醫師那邊，依然沒有回音。'},
-  {label:'只傳訊息告知，不再追蹤回覆',short:'只傳訊息',hint:'程序上做了，但不夠完整',effects:{ethics:5},
-   result:'訊息顯示已讀。沒有人回覆，我們也沒有再打。'},
-  {label:'跳過：直接刊出，以免對方湮滅證據',short:'跳過',hint:'搶時間；但受訪者失去了說話的機會',effects:{ethics:-30},flags:{skippedReply:true},
-   result:'稿子直接進了排版。律師在會議記錄上，寫下了她的反對意見。'}].map(function(c){c.next='c13_doctor';return c})},
+  {label:'只傳訊息告知，不再追蹤回覆',short:'只傳訊息',hint:'程序上做了，但不夠完整',effects:{ethics:-5},
+   result:'訊息顯示已讀。沒有人回覆，我們也沒有再打。'}].map(function(c){c.next='c13_doctor';return c})},
 
 /* ===== 第六章 ===== */
 c13_doctor:{id:'c13_doctor',chapter:'第六章：寫稿與刊出',bg:'office',key:'doctor',
@@ -480,21 +495,41 @@ c13_patient:{id:'c13_patient',chapter:'第六章：寫稿與刊出',bg:'office',
   {label:'完全不提',hint:'失去「台灣患者確實赴寮」的關鍵證據',effects:{evidence:-15}}].map(function(c){c.next='c14_lawyer';return c})},
 
 c14_lawyer:{id:'c14_lawyer',chapter:'第六章：寫稿與刊出',bg:'office',key:'lawyer',speaker:'律師',
- text:'「這一段，」律師用紅筆圈起描寫台灣某醫院診間的文字，「你寫醫師『暗示』病人出國。這個用詞，對方可以告。」',
+ text:'律師指著描寫台灣某醫院診間的段落：「你寫仲介帶病人進了台灣醫院的診間，讀者會以為醫師知情。但醫院說醫師不知道仲介的身分，這段寫法對方可以告。」',
  choices:[
-  {label:'修飾用詞，只寫有證據支持的事實',short:'修飾用詞',hint:'保住段落，降低風險',effects:{ethics:5}},
-  {label:'保留原文：「這就是事實。」',short:'保留原文',hint:'文字最有力；也最容易被告',effects:{evidence:5},flags:{keptRiskyText:true}},
-  {label:'刪除整段',short:'刪除段落',hint:'零風險，但報導少了台灣端的連結',effects:{evidence:-10}}].map(function(c){c.next='ch6_aftermath';return c})},
+  {label:'只寫查證過的事實，並附上醫院說法',short:'只寫查證事實＋醫院說法',hint:'保住段落，降低風險',effects:{ethics:5},next:'c14_twdoc'},
+  {label:'保留原文',short:'保留原文',hint:'文字最有力；也最容易被告',effects:{evidence:5},flags:{keptRiskyText:true},next:'c14_twdoc'},
+  {label:'刪除整段',short:'刪除段落',hint:'零風險，但報導少了台灣端的連結',effects:{evidence:-10},next:'ch6_aftermath'}]},
+
+c14_backlash:{id:'c14_backlash',chapter:'第六章：刊出之後',type:'chat',below:true,bg:'phone',key:'backlash',app:{name:'台灣醫師（實名）',sub:'社群貼文 · 公開'},
+ messages:[
+  {from:'them',text:'我從頭到尾不知道那個人是仲介。病人說要在國內排隊，我就照程序開檢查。'},
+  {from:'them',text:'報導把我的全名和仲介寫在同一段，現在病人、同事都在問我。這是偏頗的報導。'},
+  {from:'sys',text:'—— 同一天，編輯部收到醫師的來信 ——'},
+  {from:'them',text:'請貴刊立即撤下報導，並公開道歉。'}],
+ text:'報導刊出後，那位台灣醫師在社群媒體上發文，控訴報導偏頗。貼文被大量轉發，留言區開始有人質疑記者「為了點閱犧牲無辜醫師」。',
+ choices:[
+  {label:'撤稿',short:'撤稿',effects:{evidence:-30},flags:{pulledStory:true},next:'end_retract'},
+  {label:'發聲明：說明醫師與此案無關、報導內容經過查證，繼續刊登',short:'發聲明繼續刊登',effects:{ethics:5},flags:{issuedStatement:true},
+   result:'聲明發出後，留言區的質疑仍在，但報導維持刊登。',next:'ch6_aftermath'}]},
+
+c14_twdoc:{id:'c14_twdoc',chapter:'第六章：寫稿與刊出',bg:'office',key:'twdoc',speaker:'法務顧問',
+ text:'診間那一段裡，還有一位台灣醫師。仲介曾帶病人進他的診間，但我們實際採訪過，他與此案無關：病人當時說要在國內排隊，他也不知道仲介的身分。\n法務顧問提醒：「就算內文寫清楚他與此案無關，只要全名和仲介出現在同一段，讀者還是可能聯想，覺得他和這件事有關。」',
+ realCase:'真實報導中，這位台灣醫師以實名出現，並附上醫院的說明：醫師沒有協助病人赴境外移植，也不知道仲介的身分。另有部分台灣醫師以化名處理。',
+ choices:[
+  {label:'刊登全名：他與此案無關，也有實際採訪，實名呈現他的說法',short:'刊登全名',effects:{evidence:5},flags:{twDocNamed:true},next:'c14_backlash'},
+  {label:'化名處理：避免讀者把他和仲介聯想在一起',short:'化名',effects:{evidence:-10},flags:{twDocAlias:true},
+   result:'化名保護了醫師，但這一段也少了可查證性：讀者無法確認這位醫師是誰、說法是否屬實，報導的可信度因此降低。',next:'ch6_aftermath'}]},
 
 ch6_aftermath:{id:'ch6_aftermath',chapter:'第六章：刊出之後',bg:'dawn',
- text:'報導刊出了。\n二十四小時內，阿九、老魏、洪大哥的帳號全部消失，刪得一乾二淨，就像從來沒有存在過。\n真正的壓力，反而來自台灣：醫界的投書、醫院公關的電話，然後是一封存證信函。',
+ text:'報導刊出後，阿九、老魏、洪大哥的帳號全部消失，刪得一乾二淨。\n真正的壓力，反而來自台灣：醫界的投書、醫院公關的電話，然後是一封存證信函。',
  extra:[{if:'patientExposed',text:'Y 先生的家人打電話來，哭著說醫院的護理師認出了他。'}],
  choices:[{label:'回顧這一切',next:'router'}]},
 
 router:{id:'router',type:'router'},
 
 epi_regret:{id:'epi_regret',chapter:'尾聲',bg:'night',onEnter:{flags:{regretSeen:true}},unlock:'regret',
- text:'很多個晚上，我還是會想起那通視訊。\n畫面邊緣那個被帶往走廊另一頭的年輕男生。他是誰？他拿到錢了嗎？他知道自己要失去什麼嗎？\n如果那天晚上，我親自走進那條走廊，在他旁邊坐下，問一句「你還好嗎」——\n報導裡，會不會就多了一個人的聲音？\n我不知道。我只知道，我永遠沒有機會再問了。',
+ text:'很多個晚上，我還是會想起那通視訊。\n畫面邊緣那個扶著牆慢慢走的年輕男生。他是誰？他拿到錢了嗎？他知道自己少了什麼嗎？\n如果那天晚上，我親自走進那條走廊，在他旁邊坐下，問一句「你還好嗎」——\n報導裡，會不會就多了一個人的聲音？\n我不知道。我只知道，我永遠沒有機會再問了。',
  choices:[{label:'闔上筆記本',next:'router'}]},
 
 /* ===== 結局 ===== */
@@ -510,12 +545,16 @@ end_flawed:{id:'end_flawed',img:'news',type:'ending',endingId:'flawed',bg:'dawn'
   {if:'skippedReply',text:'「沒有給當事人回應的機會就刊出，這是審判，不是報導。」'},
   {if:'brokerExposed',text:'「把仲介的臉公開，你們想過他的家人會怎樣嗎？」'},
   {if:'keptRiskyText',text:'「醫院都寄存證信函了，你們還不更正？」'},
+  {if:'twDocNamed',text:'「把無辜醫師的全名寫進報導，這叫查證？」'},
+  {if:'twDocAlias',text:'「連醫師都用化名，誰知道你們是不是自己編的？」'},
   {if:'!fled',text:'「你們的報導到底在保護誰？」'}],
  tail:'信件被截圖轉貼到社群，負面聲量一路升高，大眾肉搜記者、貼標籤、謾罵、要求道歉。記者的採訪手段也引起新聞業界高度討論。\n廣告主陸續暫停合作，董事會要求有人負責。\n一個月後，我收到人事通知：因採訪手段引發爭議、損害公司名譽，予以解僱。',
  q:['下面列出的破口中，哪一個是你當下覺得「不得不」的選擇？','如果重來一次，你願意為了守住原則，犧牲多少證據？']},
 end_retract:{id:'end_retract',type:'ending',endingId:'retract',bg:'office',title:'證據不足撤稿',
  text:'季總編在最後一次會議上說：「我們還是不能排除，這一切只是一場詐騙。」\n稿子被撤下了。那些畫面、那些對話，鎖進了編輯室的硬碟裡。\n也許有一天，會有另一位記者，從這裡接著追下去。',
- q:['證據不足時撤稿，是失敗，還是對讀者負責？','哪一個選擇讓你失去了最關鍵的證據？當時你在保護什麼？']},
+ q:['證據不足時撤稿，是失敗，還是對讀者負責？','哪一個選擇讓你失去了最關鍵的證據？當時你在保護什麼？'],
+ alt:[{if:'pulledStory',title:'撤稿',
+  text:'在醫師的貼文和來信壓力下，報導撤下了。\n關於地下器官交易的所有查證、畫面與訪談，也一起從網站上消失。\n那條地下管道還在運作。'}]},
 end_sued:{id:'end_sued',img:'news',type:'ending',endingId:'sued',bg:'red',title:'被受訪者提告',
  text:'報導刊出一個月後，法院的傳票寄到了編輯室。\n提告的不是幕後的集團，而是報導裡被你寫進去的人。接下來兩年，團隊的時間都花在法庭上，而那條地下管道，換了一批新帳號，繼續運作。',
  q:['報導裡，誰最可能受到傷害？他們有機會說話嗎？','「給予回應機會」和「保護受訪者」，為什麼是新聞的防線，而不只是程序？']},
@@ -532,7 +571,8 @@ end_scam:{id:'end_scam',type:'ending',endingId:'scam',bg:'phone',title:'碰到�
 end_fail:{id:'end_fail',type:'ending',endingId:'fail',bg:'office',title:'報導失敗',
  text:'我選擇了撤離。\n回到台北後，我把所有筆記收進一個紙箱。這不是懦弱：任何一位記者，都有權利在危險面前停下來。\n只是，那條地下管道還在。下一個走投無路的病人，還是會在深夜，打開那個加密的聊天室。',
  q:['你在哪個時間點撤離？當時是什麼讓你決定停下來？','記者放棄一篇報導，算是失職嗎？誰有權利要求記者繼續冒險？'],
- alt:[{if:'outedSelf',
+ alt:[{if:'warnedPatient',
+  text:'腎友 Y 聽完，決定不去了。\n他在社群裡問大家：「有記者去過那間醫院，說環境很糟，是真的嗎？」貼文很快被截圖傳到洪大哥手上。\n洪大哥刪光了帳號，老魏也不再回訊息。第二趟採訪還沒出發，線就斷了。\n腎友 Y 沒有去寮國。但這篇報導，也沒有完成。'},{if:'outedSelf',
   text:'以記者身分開口後，阿九立刻封鎖了帳號，介紹人也退出了病友社群。\n調查在第一步就中斷了。那條地下管道還在運作。',
   q:['在調查初期就表明記者身分，有哪些好處與代價？','有沒有不需要隱匿身分，也能查證這條管道的方法？']},{if:'aliasFail',
   text:'阿九再也沒有回訊息。介紹我的那位大哥，也在幾天後退出了病友社群。\n化名保護了我的個資，卻沒能通過對方的查核。這條線，在還沒真正開始之前，就斷了。\n那條地下管道還在。下一個走投無路的病人，還是會在深夜，打開那個加密的聊天室。',
@@ -552,7 +592,7 @@ function breaches(s){
 function route(s){
   if(s.flags.videoCall&&!s.flags.regretSeen) return 'epi_regret';
   var f=s.flags;
-  if(f.patientExposed||(f.skippedReply&&(f.keptRiskyText||f.brokerExposed))) return 'end_sued';
+  if(f.patientExposed||(f.keptRiskyText&&f.twDocNamed)||(f.skippedReply&&(f.keptRiskyText||f.brokerExposed))) return 'end_sued';
   if(s.stats.evidence<50) return 'end_retract';
   if(s.stats.evidence>=70&&s.stats.ethics>=60&&!breaches(s).length) return 'end_deep';
   return 'end_flawed';
@@ -695,7 +735,7 @@ function clearStamp(){clearInterval(stampT);clearTimeout(stampD);const e=$('stam
 function stamp(sc){
   clearStamp();
   /* 先逐段顯示結局文字，再蓋印章 */
-  const alt=(sc.alt||[]).find(x=>has(S,x.if));
+  const alt=(sc.alt||[]).find(x=>has(S,x.if));if(alt&&alt.title)sc=Object.assign({},sc,{title:alt.title});
   const ps=(alt?alt.text:sc.text).split('\n').concat((sc.extra||[]).filter(e=>has(S,e.if)).map(e=>e.text));
   updHud();$('undo').disabled=!H.length;$('flee').hidden=true;
   stage.className='bg-'+(sc.bg||'red');
@@ -746,7 +786,7 @@ function renderTitle(){
 }
 
 function renderEnding(sc){
-  const alt=(sc.alt||[]).find(x=>has(S,x.if));if(alt)sc=Object.assign({},sc,{text:alt.text,q:alt.q});
+  const alt=(sc.alt||[]).find(x=>has(S,x.if));if(alt)sc=Object.assign({},sc,{text:alt.text,q:alt.q||sc.q,title:alt.title||sc.title});
   const br=breaches(S), rk=Object.keys(RISK).filter(k=>S.flags[k]);
   const BR=Object.assign({patientExposed:'患者被認出，日後在台灣就醫可能受影響'},BREACH);
   const rows=COMPARE.filter(c=>S.picks[c.key]);
