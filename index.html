@@ -308,7 +308,7 @@ c2_name:{id:'c2_name',chapter:'序章：一則判決引出的疑問',type:'chat'
  realCase:'記者使用了本名與仲介往來。本名比較容易通過對方查核，但也代表自己的資料從第一天起就交了出去。',
  choices:[
   {label:'用我的真名',short:'真名',hint:'容易通過查核；個資風險會一路跟著你',effects:{trust:10},flags:{usedRealName:true},
-   log:[{from:'me',text:'我是林以寧，病人是我先生周哲宇。'},{from:'them',text:'OK'},{from:'them',text:'我查一下。'}],next:'ch1_intro'},
+   log:[{from:'me',text:'我是林以寧，病人是我先生周哲宇。'},{from:'them',text:'OK'},{from:'them',text:'我查一下。'}],next:'c3_id'},
   {label:'用化名「陳太太」',short:'化名',hint:'比較安全，但對方查核時可能起疑',effects:{trust:-5,safety:5},
    log:[{from:'me',text:'我姓陳，叫我陳太太就好。'},{from:'them',text:'陳太太是吧。'},{from:'them',text:'全名呢？'}],next:'c2_alias'}]},
 
@@ -322,10 +322,6 @@ c2_alias:{id:'c2_alias',chapter:'序章：一則判決引出的疑問',type:'cha
    log:[{from:'me',text:'現在不方便，見面再給你看。'},{from:'sys',text:'已讀'},{from:'sys',text:'—— 24 小時後 ——'},{from:'me',text:'請問還在嗎？'},{from:'sys',text:'對方沒有回覆'}],next:'end_fail'}]},
 
 /* ===== 第一章 ===== */
-ch1_intro:{id:'ch1_intro',chapter:'第一章：仲介的試探',bg:'desk',
- text:'接下來一週，阿九每天只在深夜出現。他問病人的血型、洗腎幾年、在哪家醫院排隊，問得比醫生還仔細。\n阿哲在旁邊看我回訊息，低聲說：「他不是在了解病情，他是在確認我們是不是真的病人家屬。」',
- choices:[{label:'繼續回覆',next:'c3_id'}]},
-
 c3_id:{id:'c3_id',chapter:'第一章：仲介的試探',type:'chat',bg:'phone',key:'id',app:{name:'阿九',sub:'信鴿 · 加密對話'},
  messages:[{from:'them',text:'把你跟病人的身分證拍給我。正反面。'},{from:'them',text:'那邊醫院要先建檔，不然排不進去。'}],
  realCase:'記者交出了部分身分證件。事後回想，覺得這個風險偏高。',
