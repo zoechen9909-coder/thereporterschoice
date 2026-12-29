@@ -148,6 +148,15 @@ footer button:disabled{opacity:.35;cursor:default}
 footer #flee{border-color:var(--dk);color:#ff6b6b}
 footer #flee.arm,footer #restart.arm{background:var(--rec);color:#fff;border-color:var(--rec)}
 footer .sp{flex:1}
+#rules{overflow:auto;max-width:640px;width:calc(100% - 32px);max-height:calc(100% - 48px);background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:14px;padding:22px 24px 18px}
+#rules::backdrop{background:#000000c0}
+#rules h2{margin:0 0 4px;font-size:24px;outline:none}
+#rules h3{margin:18px 0 6px;font-size:17px;color:var(--acc)}
+#rules dl{margin:0}
+#rules dt{font-weight:700;margin-top:8px}
+#rules dd{margin:2px 0 0;color:#cfcfcf}
+#rules .rclose{display:block;margin:20px auto 0;padding:10px 28px;background:var(--acc);border:0;border-radius:10px;font-weight:600}
+.rbtn{display:block;width:100%;margin-top:14px;padding:12px;background:transparent;border:1px solid var(--acc);border-radius:10px;color:var(--ink)}
 #stamp{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#000000b3;padding:16px}
 #stamp .st{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:900;font-size:clamp(40px,11vw,88px);line-height:1.1;color:var(--rec);border:6px double var(--rec);border-radius:10px;padding:.12em .4em;transform:rotate(-12deg);text-align:center;opacity:.92;animation:thud .45s cubic-bezier(.2,1.6,.4,1) both;
  -webkit-mask-image:radial-gradient(circle at 30% 40%,#000 55%,#000a 70%,#000 85%);mask-image:radial-gradient(circle at 30% 40%,#000 55%,#000a 70%,#000 85%)}
@@ -168,6 +177,7 @@ footer small{color:var(--mute);font-size:13px}
 </style>
 </head>
 <body>
+<dialog id="rules" aria-labelledby="rulesh"><h2 id="rulesh" tabindex="-1" autofocus>📋 臥底記者交戰守則</h2><h3>（一）事前準備與評估</h3><dl><dt>必要性確認</dt><dd>確保臥底為取得關鍵證據的唯一手段，且已排除其他常規採訪與蒐證管道。</dd><dt>行前規劃</dt><dd>擬定完整的撤退與應變計畫，並事先與執行團隊及新聞室主管進行充分溝通與確認。</dd><dt>個資防護</dt><dd>以不暴露真實個人資料為最高原則；若因採訪需求必須使用化名或變造身分資訊，須提前評估相關法律風險。</dd></dl><h3>（二）現場執行與安全</h3><dl><dt>接應機制</dt><dd>現場外部須安排專責接應人員，執行過程中對外隨時保持暢通聯繫，確保即時支援。</dd><dt>安全原則</dt><dd>避免單獨行動，並盡量不進入封閉或無法輕易脫身的密室空間。</dd><dt>行為與法律界線</dt><dd>嚴守「不誘捕、不促成犯罪」原則，不要求既有服務以外的項目，亦不得實際促成違法交易。</dd><dt>動態評估</dt><dd>在確保安全的前提下盡可能完成現場蒐證，但須全程保持高度警惕，隨時評估環境安全性與資訊真實性。</dd></dl><h3>（三）事後處理與發稿</h3><dl><dt>受訪者告知</dt><dd>調查告一段落後，須於適當時機向受訪者完整揭露記者身分與採訪目的。</dd><dt>揭露程度評估</dt><dd>基於隱私權保護、受訪者人身安全及新聞倫理原則，審慎評估報導中每位關係人的匿名與揭露程度。</dd><dt>法務審查</dt><dd>報導正式發布前，必須交由法務部門進行完整審查與風險確認。</dd><dt>向讀者揭露</dt><dd>於報導內容中清楚向讀者說明本次的採訪、取證手法，以及相關資訊的揭露標準。</dd></dl><button class="rclose" id="rclose" type="button">我讀完了</button></dialog>
 <div id="app">
   <div id="hud" class="off">
     <div class="m" data-k="safety"><b><span>🛡️ 安全</span><span>60</span></b><i><u></u></i></div>
@@ -217,7 +227,6 @@ var BREACH = {
   moneyTracker:'把密錄器藏在訂金裡——你實際促成了一筆交易，錢可能流向傷害他人的用途',
   skippedReply:'刊出前沒有向受訪者表明身分、給予回應機會',
   brokerExposed:'仲介實名露臉，可能遭集團報復',
-  keptRiskyText:'保留了律師認為有法律風險的段落',
   leakedList:'公開了含大量個資的病患名單',
   sourceExposed:'寫出線人的身分細節，他可能被認出',
   paidSource:'付錢向線人買資料，可能讓記者成為共犯',
@@ -248,8 +257,8 @@ var SLOPE = [
 ];
 
 var ENDINGS = [
-  ['deep','深度揭露'],['another','另一條路'],['flawed','刊出但有破口'],['tool','被當成工具'],['retract','證據不足撤稿'],['sued','被受訪者提告'],
-  ['exposed','身分穿幫'],['captured','落入集團'],['scam','碰到詐騙'],
+  ['deep','深度揭露'],['another','另一條路'],['flawed','刊出但有破口'],['tool','被當成工具'],['sued','被受訪者提告'],
+  ['captured','落入集團'],['scam','碰到詐騙'],
   ['fail','報導失敗'],['regret','隱藏：遺憾']
 ];
 
@@ -337,15 +346,10 @@ c4_finance:{id:'c4_finance',chapter:'第一章：仲介的試探',type:'chat',bg
    log:[{from:'me',text:'［檔案］存款證明.pdf'},{from:'them',text:'👍'},{from:'them',text:'可以，我跟那邊說。'}],next:'c5_money'},
   {label:'用 AI 生成一份假的財力證明',short:'AI 偽造',hint:'保護真實資料；但你在偽造文件',effects:{trust:10,ethics:-5,legal:20},flags:{fakeFinancialProof:true},
    scholar:'財力證明上通常有銀行或金融機構的名義，生成或修改這類文件，可能涉及偽造文書；如果改的是身分證，就是公文書，問題更嚴重。不管只改數字還是整份生成，只要拿去讓別人相信它的證明效力，就算數。不過，有沒有實際損害到誰，是個案上可以考慮的抗辯。',
-   log:[{from:'me',text:'［檔案］存款證明.pdf'},{from:'them',text:'收到。'}],result:'這份存款證明由阿哲用 AI 生成。',next:'c4_think'},
+   log:[{from:'me',text:'［檔案］存款證明.pdf'},{from:'them',text:'收到。'}],result:'這份存款證明由阿哲用 AI 生成。',next:'c5_money'},
   {label:'拒絕：「錢不是問題，見面談。」',short:'拒絕',hint:'不留下任何文件；對方可能直接放棄你',effects:{trust:-15},
    scholar:'學者認為，記者可以用模糊、隱瞞的方式進入情境，但真正踩到法律紅線的，往往是偽造文件這一步。報導者的歷程正是一步步往下走，違法的地方越來越多。記者要問自己：這個代價，到什麼程度還能接受？',
    log:[{from:'me',text:'錢不是問題，見面談。'},{from:'them',text:'沒證明我很難幫你。'},{from:'them',text:'你自己考慮。'}],next:'c5_money'}]},
-
-c4_think:{id:'c4_think',chapter:'第一章：仲介的試探',type:'thinkcard',bg:'desk',
- think:{title:'💭 思考卡：偽造文件，算欺騙嗎？',items:['如果對方本身就是詐騙集團，用假文件騙騙子，算不算欺騙？','如果對方日後把這份假證明拿出來，反咬「記者偽造文書」，你要怎麼回應？','比起交出真實資料，偽造是不是反而更保護了自己？代價又由誰承擔？']},
- text:'',
- choices:[{label:'把這個問題先放進筆記，繼續調查',next:'c5_money'}]},
 
 c5_money:{id:'c5_money',chapter:'第一章：仲介的試探',type:'chat',bg:'phone',key:'money',app:{name:'阿九',sub:'信鴿 · 加密對話'},
  messages:[{from:'them',text:'要排進去，先付 3000 美金訂金。'},{from:'them',text:'週四下午，台北那家醫院的大廳，現金面交。'}],
@@ -381,8 +385,7 @@ c6_debate:{id:'c6_debate',chapter:'第二章：出發前的編輯室',bg:'office
  text:'會議室裡，大家為了「要不要帶密錄器」吵了起來。\n阿哲：「行李被翻、身上被搜，只要找到一台，我們就不是記者，是可疑的人。在那裡，沒有人能保護我們。」\n攝影記者小澤：「沒有畫面，這篇就只剩『我們說』。仲介事後一定全盤否認，我們拿什麼證明？」\n律師：「在合理範圍內，為了公共利益的密錄是可以主張的。但拍到誰、怎麼用，刊出前都要再審一次。」\n季總編看著我：「你是這篇的主筆，你決定。」',
  realCase:'採訪團隊最後攜帶了揹包式密錄器。',
  choices:[
-  {label:'攜帶密錄器',short:'攜帶',hint:'證據的基礎；被發現的代價也最大',flags:{hiddenCamera:true},
-   result:'小澤從器材櫃拿出一個看起來再普通不過的旅行揹包。',next:'ch3_arrive'},
+  {label:'攜帶密錄器',short:'攜帶',hint:'證據的基礎；被發現的代價也最大',flags:{hiddenCamera:true},direct:true,next:'ch3_arrive'},
   {label:'不帶，只用手機和筆記記錄',short:'不攜帶',hint:'比較安全，但證據會很薄弱',effects:{safety:10},
    result:'阿哲鬆了一口氣。小澤沒說話，把揹包放回了櫃子。',next:'ch3_arrive'}]},
 
@@ -398,7 +401,7 @@ c7_cam:{id:'c7_cam',chapter:'第三章：寮國・永珍（第一趟）',type:'c
  realCase:'採訪團隊使用揹包式密錄器，畫面連線到手機上確認。',
  choices:[
   {label:'揹包：鏡頭藏在揹包側邊，連線到手機',short:'揹包',hint:'畫質穩定；需要有人轉身對準，被發現率中等',effects:{evidence:10,safety:-5,legal:5},flags:{camBag:true},next:'c8_roles'},
-  {label:'衣物：鈕扣式鏡頭縫在襯衫上',short:'衣物',hint:'最隱蔽；畫面晃動、收音差，一旦被搜身就完了',effects:{evidence:5,safety:-10,legal:5},flags:{camCloth:true},next:'c8_roles'},
+  {label:'衣物：鈕扣式鏡頭縫在襯衫上',short:'衣物',hint:'最隱蔽；畫面晃動、收音差，一旦被搜身就完了',effects:{evidence:5,safety:-10},flags:{camCloth:true},next:'c8_roles'},
   {label:'手機：假裝在滑，其實在錄影',short:'手機',hint:'操作簡單；但一直低頭看手機很容易惹人注意',effects:{evidence:8,trust:-5,legal:5},flags:{camPhone:true},next:'c8_roles'}]},
 
 c8_roles:{id:'c8_roles',chapter:'第三章：寮國・永珍（第一趟）',bg:'clinic',key:'roles',
@@ -460,19 +463,18 @@ c9_inside:{id:'c9_inside',img:'hosp',chapter:'第三章：寮國・永珍（第�
 c10_night:{id:'c10_night',chapter:'第三章：寮國・永珍（第一趟）',type:'chat',below:true,bg:'night',key:'night',app:{name:'老魏',sub:'信鴿 · 晚上 10:02'},
  messages:[{from:'them',text:'今天有個台灣病人剛換完腎，你們要不要過來看看？比較安心。'}],
  text:'我和阿哲討論，覺得這是很好的機會：「說不定捐贈者也在，可以採訪他，這是很重要的證據！」\n阿哲：「不好吧，我感覺是他們看穿我們了，這可能是陷阱，要騙我們過去的。」',
- realCase:'那天晚上，記者選擇改用視訊。鏡頭裡看見了捐贈者，卻沒有機會多問一句——這成了事後的遺憾。',
  choices:[
-  {label:'堅持立場，獨自前往醫院',short:'獨自前往',effects:{safety:-25,evidence:10},mods:[{if:'dailyCheckin',effects:{safety:5}},{if:'embassy',effects:{safety:5}}],flags:{wentNight:true,wentAlone:true},
-   log:[{from:'me',text:'好，我現在過去。'},{from:'them',text:'到了打給我。'}],next:'c10_go'},
-  {label:'傳訊息給仲介，詢問能不能視訊看',short:'改用視訊',effects:{evidence:10},flags:{videoCall:true},
-   log:[{from:'me',text:'我們就不過去了，可以視訊讓我們看看嗎？'},{from:'them',text:'可以，等一下打給你。'}],next:'c10_video'}]},
+  {label:'堅持立場，獨自前往醫院',short:'獨自前往',effects:{safety:-25,evidence:10},mods:[{if:'dailyCheckin',effects:{safety:5}},{if:'embassy',effects:{safety:5}}],flags:{wentNight:true,wentAlone:true},direct:true,next:'c10_go'},
+  {label:'傳訊息給仲介，詢問能不能視訊看',short:'改用視訊',effects:{evidence:5},flags:{videoCall:true},direct:true,next:'c10_video'}]},
 
 c10_go:{id:'c10_go',img:'hosp',chapter:'第三章：寮國・永珍（第一趟）',type:'cam',bg:'night',
  text:'夜裡的醫院只亮著一半的燈。病房裡，一位台灣口音的中年男子剛換完腎，躺在病床上休息。\n走廊另一頭，一個很年輕的男生坐在塑膠椅上，腰側貼著紗布，手上打著點滴。\n我去和那名疑似捐贈者的男子交談，留下了我的聯絡方式。過了幾天，他主動聯繫我，留下了完整的訪談紀錄。',
+ showReal:'那天晚上，記者選擇改用視訊。鏡頭裡看見了捐贈者，卻沒有機會多問一句——這成了事後的遺憾。',
  choices:[{label:'離開醫院',effects:{evidence:15},flags:{metDonor:true},next:'ch4_review'}]},
 c10_video:{id:'c10_video',chapter:'第三章：寮國・永珍（第一趟）',type:'chat',bg:'night',app:{name:'老魏',sub:'視訊通話中 · 00:47'},
  messages:[{from:'sys',text:'視訊通話已接通'},{from:'them',text:'你看，病人手術很順利啦'},{from:'sys',text:'通話已結束'}],
  text:'手機畫面裡，一位中年男子剛換完腎，躺在病床上，對鏡頭揮了揮手。\n就在老魏轉動鏡頭的那一秒，畫面邊緣閃過一個很年輕的男生，穿著病人服，扶著牆慢慢走。\n「那位是……？」我還沒問完，鏡頭已經轉開了。「好啦，放心了吧，早點睡。」\n通話結束。',
+ showReal:'那天晚上，記者選擇改用視訊。鏡頭裡看見了捐贈者，卻沒有機會多問一句——這成了事後的遺憾。',
  choices:[{label:'放下手機',next:'ch4_review'}]},
 
 /* ===== 第四章 ===== */
@@ -493,7 +495,7 @@ c11_who:{id:'c11_who',chapter:'第四章：回到編輯室',bg:'office',key:'who
  text:'第二趟由洪大哥帶路。要派誰去？',
  realCase:'第二趟換人前往：總編輯與攝影記者化身為「姑姑和她的孩子」，避免被同一批仲介認出。',
  choices:[
-  {label:'原班人馬：我和阿哲，我們最熟悉狀況',short:'原班人馬',hint:'經驗是優勢……前提是沒人認得你們',effects:{trust:-100},result:'出發前一天，洪大哥傳來訊息：\n「陳太太，又是你啊。老魏說上次你先生一直在玩手機。你們到底是誰？」\n洪大哥和老魏，背後是同一批人。',next:'end_exposed'},
+  {label:'原班人馬：我和阿哲，我們最熟悉狀況',short:'原班人馬',hint:'經驗是優勢……前提是沒人認得你們',effects:{trust:-100},result:'出發前一天，洪大哥傳來訊息：\n「陳太太，又是你啊。老魏說上次你先生一直在玩手機。你們到底是誰？」\n洪大哥和老魏，背後是同一批人。',flags:{blown:true},next:'end_fail'},
   {label:'改派季總編和小澤，化身「姑姑和她的孩子」',short:'總編＋攝影',hint:'新面孔、新身分；我留在台北支援',
    result:'季總編把頭髮放下來，換上一件寬鬆的花襯衫。「從今天起，我是病人的姑姑。」小澤叫了她一聲「媽」，兩個人都笑了。',next:'ch4_remote'}]},
 
@@ -571,14 +573,7 @@ c13_patient:{id:'c13_patient',chapter:'第六章：寫稿與刊出',bg:'office',
  choices:[
   {label:'實名＋露臉',hint:'故事最有力量；他的人生也會被永遠改變',effects:{ethics:-25,evidence:5,legal:15},flags:{patientExposed:true}},
   {label:'完全匿名：馬賽克、變聲、改寫可辨識細節',hint:'保護個人隱私與日後就醫',effects:{ethics:10}},
-  {label:'完全不提',hint:'失去「台灣患者確實赴寮」的關鍵證據',effects:{evidence:-15}}].map(function(c){c.next='c14_lawyer';return c})},
-
-c14_lawyer:{id:'c14_lawyer',chapter:'第六章：寫稿與刊出',bg:'office',key:'lawyer',speaker:'律師',
- text:'律師指著描寫台灣某醫院診間的段落：「你寫仲介帶病人進了台灣醫院的診間，讀者會以為醫師知情。但醫院說醫師不知道仲介的身分，這段寫法對方可以告。」',
- choices:[
-  {label:'只寫查證過的事實，並附上醫院說法',short:'只寫查證事實＋醫院說法',hint:'保住段落，降低風險',effects:{ethics:5},next:'c14_twdoc'},
-  {label:'保留原文',short:'保留原文',hint:'文字最有力；也最容易被告',effects:{evidence:5,legal:15},flags:{keptRiskyText:true},next:'c14_twdoc'},
-  {label:'刪除整段',short:'刪除段落',hint:'零風險，但報導少了台灣端的連結',effects:{evidence:-10},next:'g_pub'}]},
+  {label:'完全不提',hint:'失去「台灣患者確實赴寮」的關鍵證據',effects:{evidence:-15}}].map(function(c){c.next='c14_twdoc';return c})},
 
 c14_backlash:{id:'c14_backlash',chapter:'第六章：刊出之後',type:'chat',below:true,bg:'phone',key:'backlash',app:{name:'台灣醫師（實名）',sub:'社群貼文 · 公開'},
  messages:[
@@ -588,7 +583,7 @@ c14_backlash:{id:'c14_backlash',chapter:'第六章：刊出之後',type:'chat',b
   {from:'them',text:'請貴刊立即撤下報導，並公開道歉。'}],
  text:'報導刊出後，那位台灣醫師在社群媒體上發文，控訴報導偏頗。貼文被大量轉發，留言區開始有人質疑記者「為了點閱犧牲無辜醫師」。',
  choices:[
-  {label:'撤稿',short:'撤稿',effects:{evidence:-30},flags:{pulledStory:true},next:'end_retract'},
+  {label:'撤稿',short:'撤稿',effects:{evidence:-30},flags:{pulledStory:true},next:'end_fail'},
   {label:'發聲明：說明醫師與此案無關、報導內容經過查證，繼續刊登',short:'發聲明繼續刊登',effects:{ethics:5},flags:{issuedStatement:true,backlashDone:true},
    result:'聲明發出後，留言區的質疑仍在，但報導維持刊登。',next:'g_pub'}]},
 
@@ -596,7 +591,7 @@ c14_twdoc:{id:'c14_twdoc',chapter:'第六章：寫稿與刊出',bg:'office',key:
  text:'診間那一段裡，還有一位台灣醫師。仲介曾帶病人進他的診間，但我們實際採訪過，他與此案無關：病人當時說要在國內排隊，他也不知道仲介的身分。\n法務顧問提醒：「就算內文寫清楚他與此案無關，只要全名和仲介出現在同一段，讀者還是可能聯想，覺得他和這件事有關。」',
  realCase:'真實報導中，這位台灣醫師以實名出現，並附上醫院的說明：醫師沒有協助病人赴境外移植，也不知道仲介的身分。另有部分台灣醫師以化名處理。',
  choices:[
-  {label:'刊登全名：他與此案無關，也有實際採訪，實名呈現他的說法',short:'刊登全名',effects:{evidence:5},flags:{twDocNamed:true},next:'g_pub'},
+  {label:'刊登全名：他與此案無關，也有實際採訪，實名呈現他的說法',short:'刊登全名',effects:{evidence:5,legal:10},flags:{twDocNamed:true},next:'g_pub'},
   {label:'化名處理：避免讀者把他和仲介聯想在一起',short:'化名',effects:{evidence:-10},flags:{twDocAlias:true},
    result:'化名保護了醫師，但這一段也少了可查證性：讀者無法確認這位醫師是誰、說法是否屬實，報導的可信度因此降低。',next:'g_pub'}]},
 
@@ -743,7 +738,6 @@ end_flawed:{id:'end_flawed',img:'news',type:'ending',endingId:'flawed',bg:'dawn'
   {if:'fakeFinancialProof',text:'「用 AI 偽造財力證明，媒體可以這樣做嗎？」'},
   {if:'skippedReply',text:'「沒有給當事人回應的機會就刊出，這是審判，不是報導。」'},
   {if:'brokerExposed',text:'「把仲介的臉公開，你們想過他的家人會怎樣嗎？」'},
-  {if:'keptRiskyText',text:'「醫院都寄存證信函了，你們還不更正？」'},
   {if:'twDocNamed',text:'「把無辜醫師的全名寫進報導，這叫查證？」'},
   {if:'twDocAlias',text:'「連醫師都用化名，誰知道你們是不是自己編的？」'},
   {if:'paidSource',text:'「花錢買來的資料，也能叫新聞？」'},
@@ -759,29 +753,27 @@ end_another:{id:'end_another',img:'news',type:'ending',endingId:'another',bg:'da
 end_tool:{id:'end_tool',img:'news',type:'ending',endingId:'tool',bg:'office',title:'被當成工具',
  text:'報導刊出兩週後，一位讀者指出：報導引用的資料，和醫院的紀錄對不上。\n我們回頭查證，才確認老K 是競爭集團的仲介，部分資料是他編造的。\n編輯部刊登了更正啟事。被揭露的那一方，拿著更正啟事說：「媒體被人利用了。」\n真正該被追究的地下管道，焦點又一次被模糊了。',
  q:[]},
-end_retract:{id:'end_retract',type:'ending',endingId:'retract',bg:'office',title:'證據不足撤稿',
- text:'季總編在最後一次會議上說：「我們還是不能排除，這一切只是一場詐騙。」\n稿子被撤下了。那些畫面、那些對話，鎖進了編輯室的硬碟裡。\n也許有一天，會有另一位記者，從這裡接著追下去。',
- q:['證據不足時撤稿，是失敗，還是對讀者負責？','哪一個選擇讓你失去了最關鍵的證據？當時你在保護什麼？'],
- alt:[{if:'pulledStory',title:'撤稿',
-  text:'在醫師的貼文和來信壓力下，報導撤下了。\n關於地下器官交易的所有查證、畫面與訪談，也一起從網站上消失。\n那條地下管道還在運作。'}]},
 end_sued:{id:'end_sued',img:'news',type:'ending',endingId:'sued',bg:'red',title:'被受訪者提告',
  text:'報導刊出一個月後，法院的傳票寄到了編輯室。\n提告的不是幕後的集團，而是報導裡被你寫進去的人。接下來兩年，團隊的時間都花在法庭上，而那條地下管道，換了一批新帳號，繼續運作。',
  alt:[{if:'criminalRisk',title:'面臨刑事告訴',text:'報導刊出一個月後，地檢署的傳票寄到了編輯室。\n告訴的理由，正是律師當初警告過的那些素材。接下來兩年，記者的時間都花在偵查庭上，而那條地下管道，換了一批新帳號，繼續運作。'}],
  q:['報導裡，誰最可能受到傷害？他們有機會說話嗎？','「給予回應機會」和「保護受訪者」，為什麼是新聞的防線，而不只是程序？']},
-end_exposed:{id:'end_exposed',type:'ending',endingId:'exposed',bg:'phone',title:'身分穿幫',
- text:'所有帳號在同一個晚上封鎖了我們。\n仲介之間互相通報：那對「夫妻」是記者。這條線斷了，而且短時間內，沒有人能再用同樣的方法接近它。',
- q:['穿幫的那一刻，問題出在哪裡？是一個選擇，還是一連串的累積？','臥底採訪時，「演得像」和「說實話」之間，你怎麼取捨？']},
-end_captured:{id:'end_captured',type:'ending',endingId:'captured',bg:'red',title:'被仲介揭穿，落入集團',
- text:'老魏的笑容不見了。\n手機和揹包被收走，我們被帶上一台車，車窗外的街景越來越陌生。\n三天後，台北的同事、駐寮的聯絡人和律師，花了所有能用的資源，才把我們帶回來。這篇報導，再也沒有寫完。',
- extra:[{if:'dailyCheckin',text:'因為我們沒有按時回報，台北在六個小時內就啟動了救援。'},{if:'!dailyCheckin',text:'因為沒有每日回報的約定，台北直到第二天才發現我們失聯。'}],
- q:['在寮國現場被識破，和在台灣被封鎖，差別在哪裡？','出發前的哪一項安全準備，最可能改變這個結局？']},
+end_captured:{id:'end_captured',type:'ending',endingId:'captured',bg:'red',title:'落入集團',
+ text:'老魏的笑容不見了。\n手機和揹包被收走，我們被帶上一台車，最後停在一間沒有招牌的診所後門。\n有人抽了我的血，說要先「配型」。我聽懂了這兩個字的意思。\n再醒來時，我躺在一張鐵床上，腰側貼著紗布，紗布底下是一道新的縫線。\n我追查了好幾個月的那張手術台，這一次，躺在上面的是我。這篇報導，再也沒有寫完。',
+ extra:[{if:'dailyCheckin',text:'因為我們按時回報，台北在六個小時內就啟動了救援。但救援趕到時，手術已經結束了。'},{if:'!dailyCheckin',text:'因為沒有每日回報的約定，台北直到第二天才發現我們失聯。找到我們時，已經是一個星期之後。'}],
+ q:['身分穿幫的那一刻，問題出在哪裡？是一個選擇，還是一連串的累積？','臥底採訪時，「演得像」和「說實話」之間，你怎麼取捨？','出發前的哪一項安全準備，最可能改變這個結局？']},
 end_scam:{id:'end_scam',type:'ending',endingId:'scam',bg:'phone',title:'碰到詐騙',
  text:'阿九不是仲介。他是詐騙集團。\n訂金沒了，交出去的資料被拿去申辦人頭帳戶。原來在這條地下產業的外圍，還有另一群人，專門騙那些走投無路的病人家屬。\n我們想揭露的，是一條器官交易的管道；最後抓到的，卻是另一種形式的獵食者。',
  q:['在接觸消息來源時，你怎麼判斷對方是真是假？','「付錢取得信任」這一步，為什麼特別危險？受害的只有記者自己嗎？']},
 end_fail:{id:'end_fail',type:'ending',endingId:'fail',bg:'office',title:'報導失敗',
  text:'我選擇了撤離。\n回到台北後，我把所有筆記收進一個紙箱。這不是懦弱：任何一位記者，都有權利在危險面前停下來。\n只是，那條地下管道還在。下一個走投無路的病人，還是會在深夜，打開那個加密的聊天室。',
  q:['你在哪個時間點撤離？當時是什麼讓你決定停下來？','記者放棄一篇報導，算是失職嗎？誰有權利要求記者繼續冒險？'],
- alt:[{if:'deported',
+ alt:[{if:'pulledStory',
+  text:'在醫師的貼文和來信壓力下，報導撤下了。\n關於地下器官交易的所有查證、畫面與訪談，也一起從網站上消失。\n那條地下管道還在運作。',
+  q:['證據不足時撤稿，是失敗，還是對讀者負責？','哪一個選擇讓你失去了最關鍵的證據？當時你在保護什麼？']},{if:'retracted',
+  text:'季總編在最後一次會議上說：「我們還是不能排除，這一切只是一場詐騙。」\n稿子被撤下了。那些畫面、那些對話，鎖進了編輯室的硬碟裡。\n也許有一天，會有另一位記者，從這裡接著追下去。',
+  q:['證據不足時撤稿，是失敗，還是對讀者負責？','哪一個選擇讓你失去了最關鍵的證據？當時你在保護什麼？']},{if:'blown',
+  text:'所有帳號在同一個晚上封鎖了我們。\n仲介之間互相通報：那對「夫妻」是記者。這條線斷了，而且短時間內，沒有人能再用同樣的方法接近它。\n那條地下管道還在運作。',
+  q:['被識破的那一刻，問題出在哪裡？是一個選擇，還是一連串的累積？','臥底採訪時，「演得像」和「說實話」之間，你怎麼取捨？']},{if:'deported',
   text:'我在警局被拘留後，隔天以非法採訪為由被驅逐出境。器材和素材全部被沒收。\n這篇報導，沒能完成。'},{if:'warnedPatient',
   text:'腎友 Y 聽完，決定不去了。\n他在社群裡問大家：「有記者去過那間醫院，說環境很糟，是真的嗎？」貼文很快被截圖傳到洪大哥手上。\n洪大哥刪光了帳號，老魏也不再回訊息。第二趟採訪還沒出發，線就斷了。\n腎友 Y 沒有去寮國。但這篇報導，也沒有完成。'},{if:'gaveUp',
   text:'以記者身分開口後，阿九立刻封鎖了帳號，介紹人也退出了病友社群。\n我決定放棄這個題目。那條地下管道還在運作。',
@@ -806,8 +798,8 @@ function route(s){
   if(s.flags.videoCall&&!s.flags.regretSeen) return 'epi_regret';
   var f=s.flags;
   if(f.usedUnverifiedLeak) return 'end_tool';
-  if(f.criminalRisk||f.patientExposed||(f.keptRiskyText&&f.twDocNamed)||(f.skippedReply&&(f.keptRiskyText||f.brokerExposed))) return 'end_sued';
-  if(s.stats.evidence<50) return 'end_retract';
+  if(f.criminalRisk||f.patientExposed||(f.skippedReply&&(f.twDocNamed||f.brokerExposed))) return 'end_sued';
+  if(s.stats.evidence<50){ f.retracted=true; return 'end_fail'; }
   if(f.formalRoute) return (s.stats.ethics>=75&&!breaches(s).length)?'end_another':'end_flawed';
   if(s.stats.evidence>=70&&s.stats.ethics>=60&&!breaches(s).length) return 'end_deep';
   return 'end_flawed';
@@ -837,7 +829,7 @@ function step(st,sc,ch){
   if(sc.key) s.picks[sc.key]=ch.short||ch.label;
   var next=ch.next;
   if(s.stats.safety<=0){ if(s.flags.formalRoute){s.flags.deported=true;next='end_fail'} else next='end_captured'; }
-  else if(s.stats.trust<=0) next=FIELD[sc.id]===2?'end_captured':'end_exposed';
+  else if(s.stats.trust<=0) { if(FIELD[sc.id]===2) next='end_captured'; else {s.flags.blown=true;next='end_fail'} }
   s.next=next;
   return {s:s,delta:d,notes:notes};
 }
@@ -915,7 +907,7 @@ function render(){
     sc.messages.map((m,i)=>`<div class="bub ${m.from}" style="animation-delay:${S.pending?0:i*.35}s">${m.text}</div>`).join('')}${
     lg.map((m,i)=>`<div class="bub ${m.from}" style="animation-delay:${.3+i*.75}s">${m.text}</div>`).join('')}</div></div>`;
   const tx=sc.text||'',body=sc.type==='chat'&&!sc.below?tx.split('\n').slice(1).join('\n'):tx;
-  h+=`<div class="txt">${body?paras(body):''}${(sc.extra||[]).filter(e=>has(S,e.if)).map(e=>`<p class="extra">${e.text}</p>`).join('')}</div>`+(sc.think&&sc.think.items?thinkBox(sc.think):'')+(sc.quote?`<div class="real sch"><h4>🎓 ${sc.quote.title}</h4><p>${sc.quote.text}</p></div>`:'');
+  h+=`<div class="txt">${body?paras(body):''}${(sc.extra||[]).filter(e=>has(S,e.if)).map(e=>`<p class="extra">${e.text}</p>`).join('')}</div>`+(sc.think&&sc.think.items?thinkBox(sc.think):'')+(sc.showReal&&!S.pending?`<div class="real"><h4>📰 真實的報導者怎麼做？</h4><p>${sc.showReal}</p></div>`:'')+(sc.quote?`<div class="real sch"><h4>🎓 ${sc.quote.title}</h4><p>${sc.quote.text}</p></div>`:'');
   if(S.pending){
     const p=S.pending;
     h+=`<div class="res" style="animation:pop .4s ${lg.length?.3+lg.length*.75:0}s both">${p.pick&&!lg.length?`<p class="note" style="color:var(--acc)">你選擇了：${p.pick}</p>`:''}${p.result?paras(p.result):''}<div class="chips">${chips(p.delta)}</div>${p.notes.map(n=>`<p class="note">${n}</p>`).join('')}
@@ -945,7 +937,7 @@ function choose(sc,ch){
   H.push(clone(S));
   const r=step(S,sc,ch); S=r.s; floats(r.delta);
   const real=ch.realCase||sc.realCase;
-  if(ch.result||ch.log||real||sc.duo||(sc.think&&!sc.think.items)||r.notes.length||Object.keys(r.delta).length){
+  if(!ch.direct&&(ch.result||ch.log||real||sc.duo||(sc.think&&!sc.think.items)||r.notes.length||Object.keys(r.delta).length)){
     S.pending={log:sc.type==='chat'&&ch.log||null,pick:sc.key?(ch.short||ch.label):'',result:ch.result||'',real:real||'',scholar:ch.scholar||'',delta:r.delta,notes:r.notes};
     save();render();
   } else cont();
@@ -1041,8 +1033,13 @@ function renderEnding(sc){
       :'會有更多地下產業被揭開；但「記者可以假扮身分、偷錄」也會成為常態，受訪者與讀者對記者的信任，可能一點一點流失。'}</p>`;
   }
   h+=`<h3>已解鎖結局</h3><div class="eg">${ENDINGS.map(([id,n])=>`<span class="${unlocked().includes(id)?'on':''}">${unlocked().includes(id)||id!=='regret'?n:'？？？'}</span>`).join('')}</div>
+   <button class="rbtn" id="rulesbtn" type="button">📋 臥底記者交戰守則</button>
    <button class="go" id="again" type="button">再調查一次</button></div>`;
   stage.innerHTML=h;
+  const rd=$('rules'),openRules=()=>{if(!rd.open){try{rd.showModal()}catch(e){rd.setAttribute('open','')}}};
+  $('rulesbtn').onclick=openRules;
+  $('rclose').onclick=()=>{try{rd.close()}catch(e){rd.removeAttribute('open')}};
+  setTimeout(()=>{if($('rulesbtn'))openRules()},1200);
   $('again').onclick=()=>{S=arrive(fresh(),'disclaimer');H=[];save();render();window.scrollTo({top:0})};
 }
 
